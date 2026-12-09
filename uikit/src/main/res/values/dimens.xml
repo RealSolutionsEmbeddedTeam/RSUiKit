@@ -180,4 +180,12 @@
     <dimen name="rs_alert_button_height">52dp</dimen>
     <dimen name="rs_alert_button_gap_half">5dp</dimen>
     <dimen name="rs_alert_button_text_size">16sp</dimen>
+
+    <!-- RSDatePickerDialog -->
+    <dimen name="rs_date_max_width">420dp</dimen>
+    <dimen name="rs_date_padding">24dp</dimen>
+    <dimen name="rs_date_selected_text_size">26sp</dimen>
+    <dimen name="rs_date_nav_size">44dp</dimen>
+    <dimen name="rs_date_day_size">44dp</dimen>
+    <dimen name="rs_date_day_text_size">16sp</dimen>
 </resources>

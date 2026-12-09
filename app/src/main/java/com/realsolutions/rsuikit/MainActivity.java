@@ -10,6 +10,7 @@ import androidx.appcompat.app.AppCompatActivity;
 
 import com.realsolutions.rsuikit.R;
 import com.realsolutions.uikit.RSAlertDialog;
+import com.realsolutions.uikit.RSDatePickerDialog;
 import com.realsolutions.uikit.RSButton;
 import com.realsolutions.uikit.RSCheckBox;
 import com.realsolutions.uikit.RSCallout;
@@ -37,6 +38,23 @@ public class MainActivity extends AppCompatActivity {
     }
 
     private void setupAlertDialogDemo() {
+        findViewById(R.id.btnDatePicker).setOnClickListener(v -> {
+            java.util.Calendar c = java.util.Calendar.getInstance();
+            new RSDatePickerDialog(this, (view, year, month, day) ->
+                    RSToast.show(v, String.format(java.util.Locale.getDefault(), "%02d.%02d.%d", day, month + 1, year), RSToastType.SUCCESS),
+                    c.get(java.util.Calendar.YEAR), c.get(java.util.Calendar.MONTH), c.get(java.util.Calendar.DAY_OF_MONTH)).show();
+        });
+
+        findViewById(R.id.btnDatePickerLimited).setOnClickListener(v -> {
+            java.util.Calendar c = java.util.Calendar.getInstance();
+            RSDatePickerDialog d = new RSDatePickerDialog(this, (view, year, month, day) ->
+                    RSToast.show(v, String.format(java.util.Locale.getDefault(), "%02d.%02d.%d", day, month + 1, year), RSToastType.SUCCESS),
+                    c.get(java.util.Calendar.YEAR), c.get(java.util.Calendar.MONTH), c.get(java.util.Calendar.DAY_OF_MONTH));
+            d.setMaxDate(System.currentTimeMillis());
+            d.setTitle("Rapor tarihi");
+            d.show();
+        });
+
         findViewById(R.id.btnAlertSuccess).setOnClickListener(v -> {
             RSAlertDialog d = new RSAlertDialog(this, RSAlertDialog.SUCCESS_TYPE);
             d.setTitleText("Kayıt Başarılı.");

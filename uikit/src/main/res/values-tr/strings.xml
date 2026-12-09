@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Türkçe çeviriler (yalnızca yeni bileşenler; RSAlertDialog varsayılanları SweetAlert ile aynı kalır) -->
+<resources>
+    <!-- RSDatePickerDialog -->
+    <string name="rs_date_title">Tarih Seçin</string>
+    <string name="rs_date_today">Bugün</string>
+    <string name="rs_date_yesterday">Dün</string>
+    <string name="rs_date_cancel">İptal</string>
+    <string name="rs_date_confirm">Seç</string>
+    <string name="rs_date_prev_month">Önceki ay</string>
+    <string name="rs_date_next_month">Sonraki ay</string>
+</resources>

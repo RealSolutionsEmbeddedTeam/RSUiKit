@@ -77,6 +77,31 @@
                 app:rsType="primary" />
         </LinearLayout>
 
+        <!-- RSDatePickerDialog Demo -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:orientation="horizontal">
+
+            <com.realsolutions.uikit.RSButton
+                android:id="@+id/btnDatePicker"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginEnd="8dp"
+                android:layout_weight="1"
+                android:text="Date Picker"
+                app:rsType="primary" />
+
+            <com.realsolutions.uikit.RSButton
+                android:id="@+id/btnDatePickerLimited"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="Date Picker (max: bugün)"
+                app:rsType="secondary" />
+        </LinearLayout>
+
         <!-- RSSnackbar Demo -->
         <TextView
             android:layout_width="wrap_content"
