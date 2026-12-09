@@ -6,4 +6,8 @@
     <string name="rs_callout_icon_desc">Callout icon</string>
     <string name="rs_callout_action_default">Learn more</string>
 
+    <!-- RSAlertDialog (varsayılanlar SweetAlertDialog ile aynı) -->
+    <string name="rs_alert_ok">OK</string>
+    <string name="rs_alert_cancel">Cancel</string>
+
 </resources>
