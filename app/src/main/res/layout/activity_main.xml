@@ -11,6 +11,72 @@
         android:orientation="vertical"
         android:padding="16dp">
 
+        <!-- RSAlertDialog Demo (SweetAlertDialog uyumlu popup) -->
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="8dp"
+            android:text="RSAlertDialog"
+            android:textSize="18sp"
+            android:textStyle="bold" />
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="8dp"
+            android:orientation="horizontal">
+
+            <com.realsolutions.uikit.RSButton
+                android:id="@+id/btnAlertSuccess"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginEnd="8dp"
+                android:layout_weight="1"
+                android:text="Success"
+                app:rsType="secondary" />
+
+            <com.realsolutions.uikit.RSButton
+                android:id="@+id/btnAlertError"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginEnd="8dp"
+                android:layout_weight="1"
+                android:text="Error"
+                app:rsType="secondary" />
+
+            <com.realsolutions.uikit.RSButton
+                android:id="@+id/btnAlertWarning"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="Warning"
+                app:rsType="secondary" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="24dp"
+            android:orientation="horizontal">
+
+            <com.realsolutions.uikit.RSButton
+                android:id="@+id/btnAlertConfirm"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginEnd="8dp"
+                android:layout_weight="1"
+                android:text="Confirm"
+                app:rsType="secondary" />
+
+            <com.realsolutions.uikit.RSButton
+                android:id="@+id/btnAlertProgress"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="Progress → Success"
+                app:rsType="primary" />
+        </LinearLayout>
+
         <!-- RSSnackbar Demo -->
         <TextView
             android:layout_width="wrap_content"

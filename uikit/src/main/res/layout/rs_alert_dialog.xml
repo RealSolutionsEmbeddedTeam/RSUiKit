@@ -1,0 +1,128 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- RSAlertDialog içeriği (popup kartı) -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/rs_alert_card"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:background="@drawable/rs_alert_bg"
+    android:elevation="12dp"
+    android:gravity="center_horizontal"
+    android:orientation="vertical"
+    android:paddingStart="@dimen/rs_alert_padding"
+    android:paddingTop="@dimen/rs_alert_padding_top"
+    android:paddingEnd="@dimen/rs_alert_padding"
+    android:paddingBottom="@dimen/rs_alert_padding">
+
+    <!-- Durum alanı: ikon / yükleniyor / özel görsel -->
+    <FrameLayout
+        android:id="@+id/rs_alert_status_container"
+        android:layout_width="@dimen/rs_alert_icon_size"
+        android:layout_height="@dimen/rs_alert_icon_size"
+        android:layout_marginBottom="@dimen/rs_alert_content_gap">
+
+        <ImageView
+            android:id="@+id/rs_alert_icon"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:importantForAccessibility="no"
+            android:visibility="gone"
+            tools:src="@drawable/rs_alert_icon_success"
+            tools:visibility="visible" />
+
+        <ImageView
+            android:id="@+id/rs_alert_custom_image"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:importantForAccessibility="no"
+            android:scaleType="centerInside"
+            android:visibility="gone" />
+
+        <com.google.android.material.progressindicator.CircularProgressIndicator
+            android:id="@+id/rs_alert_progress"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center"
+            android:indeterminate="true"
+            android:visibility="gone"
+            app:indicatorColor="@color/rs_brand_600"
+            app:indicatorSize="@dimen/rs_alert_progress_size"
+            app:trackColor="@color/rs_brand_100"
+            app:trackCornerRadius="4dp"
+            app:trackThickness="6dp" />
+    </FrameLayout>
+
+    <TextView
+        android:id="@+id/rs_alert_title"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:gravity="center"
+        android:textColor="@color/rs_text_primary"
+        android:textSize="@dimen/rs_alert_title_size"
+        android:textStyle="bold"
+        android:visibility="gone"
+        tools:text="Kayıt Başarılı."
+        tools:visibility="visible" />
+
+    <TextView
+        android:id="@+id/rs_alert_content"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/rs_spacing_2"
+        android:gravity="center"
+        android:lineSpacingExtra="2dp"
+        android:textColor="@color/rs_text_secondary"
+        android:textSize="@dimen/rs_alert_content_size"
+        android:visibility="gone"
+        tools:text="Açıklama metni"
+        tools:visibility="visible" />
+
+    <FrameLayout
+        android:id="@+id/rs_alert_custom_view_container"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/rs_spacing_3"
+        android:visibility="gone" />
+
+    <LinearLayout
+        android:id="@+id/rs_alert_buttons_container"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/rs_alert_buttons_gap_top"
+        android:orientation="horizontal">
+
+        <com.realsolutions.uikit.RSButton
+            android:id="@+id/rs_alert_cancel_button"
+            android:layout_width="0dp"
+            android:layout_height="@dimen/rs_alert_button_height"
+            android:layout_marginHorizontal="@dimen/rs_alert_button_gap_half"
+            android:layout_weight="1"
+            android:textSize="@dimen/rs_alert_button_text_size"
+            android:visibility="gone"
+            app:rsType="neutral"
+            tools:text="Hayır"
+            tools:visibility="visible" />
+
+        <com.realsolutions.uikit.RSButton
+            android:id="@+id/rs_alert_neutral_button"
+            android:layout_width="0dp"
+            android:layout_height="@dimen/rs_alert_button_height"
+            android:layout_marginHorizontal="@dimen/rs_alert_button_gap_half"
+            android:layout_weight="1"
+            android:textSize="@dimen/rs_alert_button_text_size"
+            android:visibility="gone"
+            app:rsType="secondary" />
+
+        <com.realsolutions.uikit.RSButton
+            android:id="@+id/rs_alert_confirm_button"
+            android:layout_width="0dp"
+            android:layout_height="@dimen/rs_alert_button_height"
+            android:layout_marginHorizontal="@dimen/rs_alert_button_gap_half"
+            android:layout_weight="1"
+            android:text="@string/rs_alert_ok"
+            android:textSize="@dimen/rs_alert_button_text_size"
+            app:rsType="primary" />
+    </LinearLayout>
+
+</LinearLayout>

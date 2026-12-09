@@ -68,3 +68,30 @@ dependencies {
 - neutral
 - plain_dark
 - plain_light
+
+---
+
+### 🔔 RSAlertDialog – Uyarı / Onay / Yükleniyor Penceresi
+
+`SweetAlertDialog` (`cn.pedant.SweetAlert`) ile **birebir aynı API ve davranışa** sahip, RSUiKit tasarımında popup.
+SweetAlert kullanan bir projede geçiş için yalnızca import ve sınıf adını değiştirmek yeterlidir:
+
+```java
+// import cn.pedant.SweetAlert.SweetAlertDialog;
+import com.realsolutions.uikit.RSAlertDialog;
+
+RSAlertDialog loading = new RSAlertDialog(context, RSAlertDialog.PROGRESS_TYPE);
+loading.setTitleText("Yükleniyor");
+loading.setCancelable(false);
+loading.show();
+
+// API cevabı gelince aynı pencere tip değiştirir
+loading.changeAlertType(RSAlertDialog.SUCCESS_TYPE);
+loading.setTitleText("Kayıt Başarılı.");
+loading.setConfirmClickListener(d -> d.dismissWithAnimation());
+```
+
+- Tipler: `NORMAL_TYPE`, `ERROR_TYPE`, `SUCCESS_TYPE`, `WARNING_TYPE`, `CUSTOM_IMAGE_TYPE`, `PROGRESS_TYPE`
+- `setTitleText`, `setContentText`, `setConfirmText`, `setCancelText`, `setNeutralText`, `setConfirmClickListener`, `setCancelClickListener`, `changeAlertType`, `dismissWithAnimation`, `hideConfirmButton`, `setCustomImage`, `setCustomView`, `getProgressHelper().setBarColor(...)`
+- Listener verilmeyen buton pencereyi kapatır; `PROGRESS_TYPE`'ta onay butonu gizlenir.
+- Pencere kendi temasını taşır: host activity `Theme.AppCompat` gibi Material olmayan bir temada olsa da çalışır.

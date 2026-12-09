@@ -164,4 +164,20 @@
     <dimen name="rs_badge_dot_size">8dp</dimen>
     <dimen name="rs_badge_text_size">12sp</dimen>
     <dimen name="rs_badge_stroke_width">1dp</dimen>
+
+    <!-- RSAlertDialog -->
+    <dimen name="rs_alert_max_width">440dp</dimen>
+    <dimen name="rs_alert_screen_margin">24dp</dimen>
+    <dimen name="rs_alert_corner_radius">24dp</dimen>
+    <dimen name="rs_alert_padding">24dp</dimen>
+    <dimen name="rs_alert_padding_top">28dp</dimen>
+    <dimen name="rs_alert_icon_size">80dp</dimen>
+    <dimen name="rs_alert_progress_size">64dp</dimen>
+    <dimen name="rs_alert_content_gap">20dp</dimen>
+    <dimen name="rs_alert_title_size">20sp</dimen>
+    <dimen name="rs_alert_content_size">16sp</dimen>
+    <dimen name="rs_alert_buttons_gap_top">24dp</dimen>
+    <dimen name="rs_alert_button_height">52dp</dimen>
+    <dimen name="rs_alert_button_gap_half">5dp</dimen>
+    <dimen name="rs_alert_button_text_size">16sp</dimen>
 </resources>
