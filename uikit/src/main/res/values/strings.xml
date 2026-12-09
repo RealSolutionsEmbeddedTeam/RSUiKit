@@ -10,4 +10,13 @@
     <string name="rs_alert_ok">OK</string>
     <string name="rs_alert_cancel">Cancel</string>
 
+    <!-- RSDatePickerDialog -->
+    <string name="rs_date_title">Select date</string>
+    <string name="rs_date_today">Today</string>
+    <string name="rs_date_yesterday">Yesterday</string>
+    <string name="rs_date_cancel">Cancel</string>
+    <string name="rs_date_confirm">Select</string>
+    <string name="rs_date_prev_month">Previous month</string>
+    <string name="rs_date_next_month">Next month</string>
+
 </resources>

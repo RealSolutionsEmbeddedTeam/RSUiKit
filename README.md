@@ -11,7 +11,7 @@ Amaç; buton, input, text, card gibi bileşenleri tek bir merkezden yönetip, fa
 - ✅ **JitPack** üzerinden kolay entegrasyon
 - ✅ XML + Java (Compose yok)
 - ✅ Light / Dark theme desteği
-- ✅ Custom View yapısı (`RSButton` vb.)
+- ✅ Custom View yapısı (buton, input, seçim, dialog, bildirim, etiket, navigasyon…)
 - ✅ Design Token yaklaşımı (renk, radius, spacing)
 - ✅ Demo `app` modülü ile canlı test
 
@@ -46,9 +46,91 @@ dependencyResolutionManagement {
 **`build.gradle`**
 ```gradle
 dependencies {
-    implementation "com.github.RealSolutionsEmbeddedTeam:RSUiKit:1.0.0"
+    implementation "com.github.RealSolutionsEmbeddedTeam:RSUiKit:1.0.15"
 }
 ```
+
+### 3️⃣  Temayı uygula
+
+RSUiKit bileşenleri Material tema ister. Uygulama (veya activity) temasının parent'ını `Theme.RSUiKit` yapın:
+
+```xml
+<style name="Theme.MyApp" parent="Theme.RSUiKit" />
+```
+
+> `RSAlertDialog` ve `RSDatePickerDialog` kendi temalarını taşır; bunlar `Theme.AppCompat` gibi Material olmayan temalarda da çalışır.
+
+---
+
+## 🧱 Bileşenler
+
+Tüm sınıflar `com.realsolutions.uikit` paketindedir (alt paketler belirtilmiştir). XML attribute'ları `app:` namespace'iyle kullanılır.
+
+### Butonlar ve formlar
+
+| Bileşen | Açıklama | Önemli attribute / API |
+|---|---|---|
+| `RSButton` | Buton | `rsType` = `primary` / `secondary` / `neutral` / `plain_dark` / `plain_light` |
+| `RSEditText` | Etiketli metin girişi | `rsLabel`, `rsHint`, `rsState`; `getEditText()`, `setErrorState()` |
+| `RSPasswordInput` | Göster/gizle butonlu parola girişi | `rsLabel`, `rsHint`, `rsState` |
+| `RSTextArea` | Çok satırlı metin, karakter sayacı | `rsHint`, `rsText`, `rsMaxLength`, `rsShowCounter`, `rsState` |
+| `select.RSSelect` | Açılır liste (Spinner yerine) | `rsPlaceholder`, `rsLeadingIcon`, `rsClearable`, `rsState`; `setItems(List<String>)`, `setValue()`, `getValue()`, `setOnItemSelectedListener()` |
+| `RSLabel` | Alan başlığı | `rsText`, `rsRequired`, `rsSuffixText`, `rsShowInfo` |
+| `RSHelperText` | Alan altı yardım / hata metni | `rsText`, `rsState` |
+| `RSCheckBox` | Onay kutusu | `rsSize` = `sm` / `md`, `rsText` |
+| `RSRadioButton` | Radyo butonu | `rsSize` = `sm` / `md`, `rsText` |
+
+### Dialog'lar
+
+| Bileşen | Açıklama | Önemli attribute / API |
+|---|---|---|
+| `RSDialog` | İkonlu bilgi / onay kartı | `rsDialogTitle`, `rsDialogDescription`, `rsDialogPrimaryText`, `rsDialogNeutralText`, `rsDialogActionType`; `setOnPrimaryClickListener()`, `setOnNeutralClickListener()` |
+| `RSAlertDialog` | SweetAlertDialog uyumlu uyarı / onay / yükleniyor penceresi | ↓ aşağıda |
+| `RSDatePickerDialog` | Tarih seçici (DatePickerDialog uyumlu) | ↓ aşağıda |
+
+### Geri bildirim
+
+| Bileşen | Açıklama | Önemli attribute / API |
+|---|---|---|
+| `RSToast` | Kısa bildirim | `RSToast.show(view, mesaj, RSToastType.SUCCESS / ERROR / WARNING / INFO)` |
+| `RSSnackbar` | Aksiyon butonlu bildirim çubuğu | `rsSnackbarType`, `rsSnackbarMessage`, `rsSnackbarActionText`; `setOnActionClickListener()` |
+| `RSCallout` | Sayfa içi bilgi kutusu | `rsCalloutType`, `rsCalloutTitle`, `rsCalloutMessage`, `rsCalloutActionText` |
+| `RSLoadingCircle` | Dönen yükleniyor göstergesi | `rsColor`, `rsSpeed` |
+| `RSLoadingBar` | Yükleniyor çubuğu | `rsLevel` |
+
+### Etiketler ve durum
+
+| Bileşen | Açıklama | Önemli attribute / API |
+|---|---|---|
+| `RSTag` | Etiket | `rsTagType`, `rsTagVariant`, `rsTagText`, `rsTagIcon` |
+| `RSBadge` | Rozet (metin / sayı / ikon) | `rsBadgeType`, `rsBadgeStyle`, `rsBadgeColor`, `rsBadgeText`, `rsBadgeNumber` |
+| `RSStatusBadge` | Durum rozeti (success / warning / error / info) | `rsStatusBadgeStatus`, `rsStatusBadgeVariant`, `rsStatusBadgeText` |
+
+### Navigasyon
+
+| Bileşen | Açıklama | Önemli attribute / API |
+|---|---|---|
+| `RSTabItem` | Sekme | `rsTabType`, `rsTabSize`, `rsTabLabel`, `rsTabIcon`, `rsTabCounter`, `rsTabState` |
+| `navbar.RSNavBar` | Alt navigasyon çubuğu | `rsLabelMode`, `rsIndicatorMode`, `rsSelectedColor`; öğeler `RSNavBarItem` (`rsItemId`, `rsIcon`, `rsLabel`, `rsBadge`) |
+| `RSMenu` / `RSMenuItem` | Açılır menü | `rsMenuWidth`; `rsMenuItemLabel`, `rsMenuItemIcon`, `rsMenuItemState` |
+
+### Diğer
+
+| Bileşen | Açıklama |
+|---|---|
+| `RSGridBackgroundView` | Izgara desenli arka plan |
+
+### 🎨 Design token'lar
+
+XML'de doğrudan `@color/rs_*`, `@dimen/rs_*` ile kullanılır:
+
+- Renk paleti: `rs_brand_*`, `rs_error_*`, `rs_warning_*`, `rs_success_*` (25–950)
+- Anlamsal renkler: `rs_text_*`, `rs_bg_*`, `rs_border_*` (Light / Dark otomatik)
+- Ölçüler: `rs_spacing_*`, `rs_radius_sm/md/lg`, `rs_button_height_sm/md/lg`
+
+> Projede `android.nonTransitiveRClass=true` ise Java'dan `com.realsolutions.uikit.R.color.rs_*` ile erişin.
+
+---
 
 ### 🧩 Kullanım Örneği – RSButton
 
@@ -95,3 +177,27 @@ loading.setConfirmClickListener(d -> d.dismissWithAnimation());
 - `setTitleText`, `setContentText`, `setConfirmText`, `setCancelText`, `setNeutralText`, `setConfirmClickListener`, `setCancelClickListener`, `changeAlertType`, `dismissWithAnimation`, `hideConfirmButton`, `setCustomImage`, `setCustomView`, `getProgressHelper().setBarColor(...)`
 - Listener verilmeyen buton pencereyi kapatır; `PROGRESS_TYPE`'ta onay butonu gizlenir.
 - Pencere kendi temasını taşır: host activity `Theme.AppCompat` gibi Material olmayan bir temada olsa da çalışır.
+
+---
+
+### 📅 RSDatePickerDialog – Tarih Seçici
+
+Android `DatePickerDialog` ile **aynı kullanım** (constructor sırası, 0 tabanlı ay, `show()`), RSUiKit tasarımında takvim penceresi.
+Geçiş için sınıf adını ve import'u değiştirmek yeterlidir; mevcut lambda'lar aynen derlenir:
+
+```java
+// import android.app.DatePickerDialog;
+import com.realsolutions.uikit.RSDatePickerDialog;
+
+Calendar c = Calendar.getInstance();
+new RSDatePickerDialog(context, (view, year, month, dayOfMonth) -> {
+    // month 0 tabanlı (Ocak = 0)
+}, c.get(Calendar.YEAR), c.get(Calendar.MONTH), c.get(Calendar.DAY_OF_MONTH)).show();
+```
+
+- Üstte seçili tarih ("9 Aralık 2026 · Çarşamba"), ay ileri/geri okları, gün ızgarası; seçili gün dolu daire, bugün çerçeveli daire.
+- **Bugün / Dün** hızlı seçim çipleri (`setShowQuickSelect(false)` ile gizlenir).
+- Opsiyonel: `setMinDate(long)`, `setMaxDate(long)`, `setTitle(...)`, `updateDate(y, m, d)`, `getYear()` / `getMonth()` / `getDayOfMonth()`.
+- Ay/gün adları ve haftanın ilk günü cihaz diline göre (Türkçe'de Pazartesi); buton metinleri `values-tr` ile Türkçe.
+- **İptal** veya dışarı dokunma listener'ı çağırmadan kapatır; **Seç** listener'ı çağırır.
+- Pencere kendi temasını taşır: Material olmayan temalı activity'lerde de çalışır.
