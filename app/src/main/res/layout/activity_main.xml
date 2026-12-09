@@ -77,6 +77,29 @@
                 app:rsType="primary" />
         </LinearLayout>
 
+        <!-- Widget.RSUiKit.Spinner Demo -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:orientation="horizontal">
+
+            <Spinner
+                android:id="@+id/demoSpinner"
+                style="@style/Widget.RSUiKit.Spinner"
+                android:layout_width="0dp"
+                android:layout_height="52dp"
+                android:layout_marginEnd="8dp"
+                android:layout_weight="1" />
+
+            <Spinner
+                android:id="@+id/demoSpinnerLong"
+                style="@style/Widget.RSUiKit.Spinner"
+                android:layout_width="0dp"
+                android:layout_height="52dp"
+                android:layout_weight="1" />
+        </LinearLayout>
+
         <!-- RSDatePickerDialog Demo -->
         <LinearLayout
             android:layout_width="match_parent"

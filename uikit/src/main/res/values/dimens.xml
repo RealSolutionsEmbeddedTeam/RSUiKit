@@ -188,4 +188,12 @@
     <dimen name="rs_date_nav_size">44dp</dimen>
     <dimen name="rs_date_day_size">44dp</dimen>
     <dimen name="rs_date_day_text_size">16sp</dimen>
+
+    <!-- RSUiKit Spinner (Widget.RSUiKit.Spinner) -->
+    <dimen name="rs_spinner_radius">12dp</dimen>
+    <dimen name="rs_spinner_popup_radius">14dp</dimen>
+    <dimen name="rs_spinner_item_radius">10dp</dimen>
+    <dimen name="rs_spinner_item_height">52dp</dimen>
+    <dimen name="rs_spinner_text_size">17sp</dimen>
+    <dimen name="rs_spinner_popup_offset">6dp</dimen>
 </resources>

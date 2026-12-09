@@ -11,6 +11,7 @@ import androidx.appcompat.app.AppCompatActivity;
 import com.realsolutions.rsuikit.R;
 import com.realsolutions.uikit.RSAlertDialog;
 import com.realsolutions.uikit.RSDatePickerDialog;
+import com.realsolutions.uikit.RSSpinnerAdapter;
 import com.realsolutions.uikit.RSButton;
 import com.realsolutions.uikit.RSCheckBox;
 import com.realsolutions.uikit.RSCallout;
@@ -38,6 +39,14 @@ public class MainActivity extends AppCompatActivity {
     }
 
     private void setupAlertDialogDemo() {
+        android.widget.Spinner demoSpinner = findViewById(R.id.demoSpinner);
+        demoSpinner.setAdapter(new RSSpinnerAdapter(this, Arrays.asList("Hat Seçiniz", "1-KONRYU FR 1", "3-KONRYU FR 2", "5-KONRYU RB", "7-KONRYU RC")));
+        java.util.List<String> longItems = new java.util.ArrayList<>();
+        longItems.add("Sebep Seçiniz");
+        for (int i = 1; i <= 25; i++) longItems.add("Duruş sebebi " + i);
+        android.widget.Spinner demoSpinnerLong = findViewById(R.id.demoSpinnerLong);
+        demoSpinnerLong.setAdapter(new RSSpinnerAdapter(this, longItems));
+
         findViewById(R.id.btnDatePicker).setOnClickListener(v -> {
             java.util.Calendar c = java.util.Calendar.getInstance();
             new RSDatePickerDialog(this, (view, year, month, day) ->

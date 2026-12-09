@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- RSUiKit Spinner açılır liste satırı. Seçili satır marka renginde ve ✓ işaretli. -->
+<CheckedTextView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@android:id/text1"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:background="@drawable/rs_spinner_dropdown_item_bg"
+    android:checkMark="@drawable/rs_spinner_check"
+    android:ellipsize="end"
+    android:gravity="center_vertical"
+    android:minHeight="@dimen/rs_spinner_item_height"
+    android:paddingStart="14dp"
+    android:paddingEnd="14dp"
+    android:singleLine="true"
+    android:textColor="@color/rs_spinner_dropdown_text"
+    android:textSize="@dimen/rs_spinner_text_size" />
