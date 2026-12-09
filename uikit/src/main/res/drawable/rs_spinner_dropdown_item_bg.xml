@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- RSUiKit Spinner liste satırı: seçili = marka açık zemin, basılı = gri -->
+<selector xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:state_pressed="true">
+        <shape android:shape="rectangle">
+            <solid android:color="@color/rs_bg_primary_on_hover" />
+            <corners android:radius="@dimen/rs_spinner_item_radius" />
+        </shape>
+    </item>
+    <item android:state_checked="true">
+        <shape android:shape="rectangle">
+            <solid android:color="@color/rs_bg_brand_primary" />
+            <corners android:radius="@dimen/rs_spinner_item_radius" />
+        </shape>
+    </item>
+    <item android:state_activated="true">
+        <shape android:shape="rectangle">
+            <solid android:color="@color/rs_bg_brand_primary" />
+            <corners android:radius="@dimen/rs_spinner_item_radius" />
+        </shape>
+    </item>
+    <item android:drawable="@android:color/transparent" />
+</selector>

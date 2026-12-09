@@ -46,7 +46,7 @@ dependencyResolutionManagement {
 **`build.gradle`**
 ```gradle
 dependencies {
-    implementation "com.github.RealSolutionsEmbeddedTeam:RSUiKit:1.0.15"
+    implementation "com.github.RealSolutionsEmbeddedTeam:RSUiKit:1.0.16"
 }
 ```
 
@@ -77,6 +77,7 @@ Tüm sınıflar `com.realsolutions.uikit` paketindedir (alt paketler belirtilmi�
 | `select.RSSelect` | Açılır liste (Spinner yerine) | `rsPlaceholder`, `rsLeadingIcon`, `rsClearable`, `rsState`; `setItems(List<String>)`, `setValue()`, `getValue()`, `setOnItemSelectedListener()` |
 | `RSLabel` | Alan başlığı | `rsText`, `rsRequired`, `rsSuffixText`, `rsShowInfo` |
 | `RSHelperText` | Alan altı yardım / hata metni | `rsText`, `rsState` |
+| `Widget.RSUiKit.Spinner` + `RSSpinnerAdapter` | Standart `Spinner` için RSUiKit görünümü (alanın altında açılan liste) | ↓ aşağıda |
 | `RSCheckBox` | Onay kutusu | `rsSize` = `sm` / `md`, `rsText` |
 | `RSRadioButton` | Radyo butonu | `rsSize` = `sm` / `md`, `rsText` |
 
@@ -201,3 +202,29 @@ new RSDatePickerDialog(context, (view, year, month, dayOfMonth) -> {
 - Ay/gün adları ve haftanın ilk günü cihaz diline göre (Türkçe'de Pazartesi); buton metinleri `values-tr` ile Türkçe.
 - **İptal** veya dışarı dokunma listener'ı çağırmadan kapatır; **Seç** listener'ı çağırır.
 - Pencere kendi temasını taşır: Material olmayan temalı activity'lerde de çalışır.
+
+---
+
+### 🔽 Widget.RSUiKit.Spinner – Açılır Liste Görünümü
+
+Mevcut `Spinner` kodunu (seçim mantığı, `setSelection`, `OnItemSelectedListener`) değiştirmeden RSUiKit görünümü verir:
+beyaz alan + ok, **alanın altında** açılan yuvarlak köşeli gölgeli liste, seçili satır marka renginde ve ✓ işaretli.
+
+```xml
+<Spinner
+    android:id="@+id/lineSelectSpinner"
+    style="@style/Widget.RSUiKit.Spinner"
+    android:layout_width="match_parent"
+    android:layout_height="52dp" />
+```
+
+```java
+spinner.setAdapter(new RSSpinnerAdapter(context, items)); // List<String> veya String[]
+
+// Mevcut ArrayAdapter'ı korumak için yalnızca liste satırını değiştirin:
+adapter.setDropDownViewResource(com.realsolutions.uikit.R.layout.rs_spinner_dropdown_item);
+```
+
+- Kaynaklar: `rs_spinner_item` (seçili değer), `rs_spinner_dropdown_item` (liste satırı), `rs_spinner_bg`, `rs_spinner_popup_bg`.
+- Alanın kendi arka planını korumak isterseniz `android:background` verin; açılır liste yine RSUiKit görünümünde olur.
+- Tema istemez: `Theme.AppCompat` temalı ekranlarda da çalışır.

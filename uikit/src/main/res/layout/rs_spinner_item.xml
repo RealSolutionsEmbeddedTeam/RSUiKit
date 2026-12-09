@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- RSUiKit Spinner seçili değer görünümü (alan içinde). Sağda ok için boşluk bırakır. -->
+<TextView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@android:id/text1"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:ellipsize="end"
+    android:gravity="center_vertical|start"
+    android:paddingStart="16dp"
+    android:paddingEnd="44dp"
+    android:singleLine="true"
+    android:textColor="@color/rs_text_primary"
+    android:textSize="@dimen/rs_spinner_text_size" />

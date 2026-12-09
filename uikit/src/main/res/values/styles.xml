@@ -6,4 +6,20 @@
         <item name="android:textAllCaps">false</item>
         <item name="android:textStyle">bold</item>
     </style>
+
+    <!--
+        Spinner: beyaz alan + ok, alanın ALTINDA açılan yuvarlak köşeli liste.
+        Satırlar için RSSpinnerAdapter (veya rs_spinner_item / rs_spinner_dropdown_item) kullanın.
+        Kendi temasını istemez; AppCompat temalı ekranlarda da çalışır.
+    -->
+    <style name="Widget.RSUiKit.Spinner" parent="Widget.AppCompat.Spinner">
+        <item name="android:background">@drawable/rs_spinner_bg</item>
+        <item name="android:popupBackground">@drawable/rs_spinner_popup_bg</item>
+        <item name="android:popupElevation">10dp</item>
+        <item name="android:spinnerMode">dropdown</item>
+        <item name="android:dropDownVerticalOffset">@dimen/rs_spinner_popup_offset</item>
+        <item name="android:overlapAnchor">false</item>
+        <item name="overlapAnchor">false</item>
+        <item name="android:minHeight">48dp</item>
+    </style>
 </resources>
