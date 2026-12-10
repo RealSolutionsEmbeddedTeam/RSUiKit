@@ -84,7 +84,7 @@
             android:layout_marginTop="12dp"
             android:orientation="horizontal">
 
-            <Spinner
+            <com.realsolutions.uikit.RSSpinner
                 android:id="@+id/demoSpinner"
                 style="@style/Widget.RSUiKit.Spinner"
                 android:layout_width="0dp"
@@ -92,7 +92,7 @@
                 android:layout_marginEnd="8dp"
                 android:layout_weight="1" />
 
-            <Spinner
+            <com.realsolutions.uikit.RSSpinner
                 android:id="@+id/demoSpinnerLong"
                 style="@style/Widget.RSUiKit.Spinner"
                 android:layout_width="0dp"

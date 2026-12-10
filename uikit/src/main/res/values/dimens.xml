@@ -196,4 +196,5 @@
     <dimen name="rs_spinner_item_height">52dp</dimen>
     <dimen name="rs_spinner_text_size">17sp</dimen>
     <dimen name="rs_spinner_popup_offset">6dp</dimen>
+    <dimen name="rs_spinner_popup_elevation">10dp</dimen>
 </resources>
