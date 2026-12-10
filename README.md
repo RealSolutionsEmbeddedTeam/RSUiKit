@@ -78,6 +78,7 @@ Tüm sınıflar `com.realsolutions.uikit` paketindedir (alt paketler belirtilmi�
 | `RSLabel` | Alan başlığı | `rsText`, `rsRequired`, `rsSuffixText`, `rsShowInfo` |
 | `RSHelperText` | Alan altı yardım / hata metni | `rsText`, `rsState` |
 | `Widget.RSUiKit.Spinner` + `RSSpinnerAdapter` | Standart `Spinner` için RSUiKit görünümü (alanın altında açılan liste) | ↓ aşağıda |
+| `RSSpinner` | Uzun listelerde alanı kapatmayan Spinner (liste alttaki gerçek boşluğa göre boyutlanır, gerekirse üstte açılır) | Spinner API'si aynı; ↓ aşağıda |
 | `RSCheckBox` | Onay kutusu | `rsSize` = `sm` / `md`, `rsText` |
 | `RSRadioButton` | Radyo butonu | `rsSize` = `sm` / `md`, `rsText` |
 
@@ -228,3 +229,21 @@ adapter.setDropDownViewResource(com.realsolutions.uikit.R.layout.rs_spinner_drop
 - Kaynaklar: `rs_spinner_item` (seçili değer), `rs_spinner_dropdown_item` (liste satırı), `rs_spinner_bg`, `rs_spinner_popup_bg`.
 - Alanın kendi arka planını korumak isterseniz `android:background` verin; açılır liste yine RSUiKit görünümünde olur.
 - Tema istemez: `Theme.AppCompat` temalı ekranlarda da çalışır.
+
+#### RSSpinner – uzun listeler
+
+Standart Spinner'da liste ekrana sığmazsa Android alttaki gezinme çubuğunu da boşluk sayar ve listeyi yukarı kaydırır;
+liste alanın üstüne biner. `RSSpinner` (bir `AppCompatSpinner`) listeyi alanın altındaki gerçek boşluğa göre boyutlar
+ve kaydırılabilir yapar; altta yer azsa ve üstte daha çok yer varsa alanın üstüne açar. Alan her zaman görünür kalır.
+
+```xml
+<com.realsolutions.uikit.RSSpinner
+    android:id="@+id/lineSelectSpinner"
+    style="@style/Widget.RSUiKit.Spinner"
+    android:layout_width="match_parent"
+    android:layout_height="52dp" />
+```
+
+- Java tarafı değişmez: `Spinner` tipinde tutulabilir (`Spinner s = findViewById(...)`), `setAdapter`, `setSelection`, `OnItemSelectedListener` aynı.
+- `android:dropDownVerticalOffset` liste ile alan arasındaki boşluktur (stilde 6dp); alan yüksekliği kadar vermeyin.
+- `android:spinnerMode="dialog"` verilirse standart Spinner davranışı kullanılır.
